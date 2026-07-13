@@ -1,0 +1,32 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "content/uploads"
+public_folder: "/content/uploads"
+
+collections:
+  - name: "articles"
+    label: "Artikel / Articles"
+    files:
+      - file: "content/articles.json"
+        label: "Semua Artikel / All Articles"
+        name: "articles"
+        fields:
+          - label: "Daftar Artikel / Article List"
+            name: "articles"
+            widget: "list"
+            summary: "{{title}} ({{lang}})"
+            fields:
+              - { label: "Judul / Title", name: "title", widget: "string" }
+              - { label: "Slug (URL, huruf kecil, pakai tanda -)", name: "slug", widget: "string" }
+              - label: "Bahasa / Language"
+                name: "lang"
+                widget: "select"
+                options:
+                  - { label: "Indonesia", value: "id" }
+                  - { label: "English", value: "en" }
+              - { label: "Tanggal / Date", name: "date", widget: "datetime", format: "YYYY-MM-DD" }
+              - { label: "Ringkasan / Excerpt", name: "excerpt", widget: "text" }
+              - { label: "Gambar Sampul / Cover Image", name: "cover", widget: "image", required: false }
+              - { label: "Isi Artikel / Body (Markdown)", name: "body", widget: "markdown" }
